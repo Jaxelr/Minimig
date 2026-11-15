@@ -134,11 +134,11 @@ Contributions are welcome. Before opening a pull request, build the project and 
 
 Use your favorite editor, but from the terminal to build run: `dotnet build`
 
-To run tests: `dotnet test --project ./tests/MinimigTests.csproj --framework net10.0`
+To run tests: `dotnet test --project ./tests/MinimigTests.csproj --framework net11.0`
 
-This repository targets .NET 10 and uses `global.json` to enable Microsoft Testing Platform mode for `dotnet test`.
+This repository targets .NET 10 and .NET 11 and uses `global.json` to enable Microsoft Testing Platform mode for `dotnet test`. Run without `--framework` to test both targets.
 
-After building, run the CI coverage command with `dotnet test --project ./tests/MinimigTests.csproj --framework net10.0 --no-restore --coverlet --coverlet-output-format cobertura --results-directory ./TestResults`. The build restores dependencies, so CI skips restoring them again during testing.
+After building, run the CI coverage command with `dotnet test --project ./tests/MinimigTests.csproj --framework net11.0 --no-restore --coverlet --coverlet-output-format cobertura --results-directory ./TestResults`. The build restores dependencies, so CI skips restoring them again during testing.
 
 ### Testing locally with Docker
 
@@ -167,7 +167,7 @@ The integration tests under `tests/Integration` require live SQL Server, Postgre
 3. Run the tests:
 
    ```
-   dotnet test --project ./tests/MinimigTests.csproj --framework net10.0
+   dotnet test --project ./tests/MinimigTests.csproj --framework net11.0
    ```
 
 4. Tear down the containers when finished:

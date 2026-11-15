@@ -16,14 +16,14 @@ nuget:
 install:
 - ps: |
     Invoke-WebRequest -Uri 'https://dot.net/v1/dotnet-install.ps1' -UseBasicParsing -OutFile "$env:temp\dotnet-install.ps1"
-    & $env:temp\dotnet-install.ps1 -Architecture x64 -Version '10.0.110' -InstallDir "$env:ProgramFiles\dotnet"
+    & $env:temp\dotnet-install.ps1 -Architecture x64 -Version '11.0.100' -InstallDir "$env:ProgramFiles\dotnet"
 before_build:
   - cmd: dotnet --version
   - choco install codecov
 build_script:
   - cmd: dotnet build . -v quiet
 test_script:
-  - cmd: dotnet test --project ./tests/MinimigTests.csproj --framework net10.0 --no-restore --coverlet --coverlet-output-format cobertura --results-directory ./TestResults
+  - cmd: dotnet test --project ./tests/MinimigTests.csproj --framework net11.0 --no-restore --coverlet --coverlet-output-format cobertura --results-directory ./TestResults
 after_test:
   - ps: codecov -f (Resolve-Path ".\TestResults\coverage.cobertura.*.xml").Path -t $env:codecov_token
 environment:

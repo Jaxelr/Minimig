@@ -5,10 +5,10 @@ Repository-specific guidance for working on Minimig. These instructions suppleme
 ## Build and test
 
 - Build: `dotnet build`
-- Run tests: `dotnet test --project ./tests/MinimigTests.csproj --framework net10.0`
+- Run tests: `dotnet test --project ./tests/MinimigTests.csproj --framework net11.0`
   - `global.json` enables `Microsoft.Testing.Platform` (MTP) mode for `dotnet test`. In MTP mode the project path **must** be passed via `--project`, not as a positional argument.
-  - `MinimigTests.csproj` multi-targets `net8.0;net10.0` with `TestTfmsInParallel=false`; use `--framework` to target a single TFM when iterating.
-- Coverage: `dotnet test --project ./tests/MinimigTests.csproj --framework net10.0 --coverlet --coverlet-output-format cobertura --results-directory ./TestResults` (via `coverlet.MTP`). Do not use `coverlet.collector` or `altcover` — both rely on the classic VSTest MSBuild target, which MTP mode bypasses, so they silently produce no coverage output.
+  - `MinimigTests.csproj` multi-targets `net10.0;net11.0` with `TestTfmsInParallel=false`; use `--framework` to target a single TFM when iterating, or omit it to test both targets.
+- Coverage: `dotnet test --project ./tests/MinimigTests.csproj --framework net11.0 --coverlet --coverlet-output-format cobertura --results-directory ./TestResults` (via `coverlet.MTP`). Do not use `coverlet.collector` or `altcover` — both rely on the classic VSTest MSBuild target, which MTP mode bypasses, so they silently produce no coverage output.
 
 ## Running integration tests locally with Docker
 
@@ -28,7 +28,7 @@ Repository-specific guidance for working on Minimig. These instructions suppleme
    $env:Postgres_Connection = "Server=localhost;Port=5432;Database=postgres;Username=postgres;Password=Password12!;"
    $env:MySql_Connection = "Server=127.0.0.1;Port=3306;Database=test;User Id=root;"
    ```
-3. Run tests: `dotnet test --project ./tests/MinimigTests.csproj --framework net10.0`
+3. Run tests: `dotnet test --project ./tests/MinimigTests.csproj --framework net11.0`
 4. Tear down when done: `docker-compose -f .docker/docker-compose.yml down`
 
 A local test run failing only against these three integration tests due to connection errors (not against Docker) typically means the containers aren't running or the environment variables aren't set — start Docker and re-run before treating it as a regression.
