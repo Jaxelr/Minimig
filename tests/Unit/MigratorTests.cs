@@ -1,4 +1,4 @@
-﻿namespace MinimigTests.Unit;
+namespace MinimigTests.Unit;
 
 public class MigratorTests
 {
@@ -6,7 +6,7 @@ public class MigratorTests
     public void Migrator_get_version()
     {
         //Arrange
-        const string version = "0.12.0";
+        const string version = "0.13.0";
 
         //Act
         string result = Migrator.GetVersion();

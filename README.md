@@ -2,6 +2,11 @@
 
 Minimig is a forward-only, database migrator for SQL Server, PostgreSQL and MySQL.
 
+Integration tests honor `Sql_Connection`, `Postgres_Connection`, and
+`MySql_Connection`. Set these to isolated test databases before running the suite;
+`Sql_Connection` also overrides the SQL Server migrator tests' default local,
+integrated-authentication connection.
+
 ## Build Status
 
 | Appveyor  | Branch | Coverage |

@@ -1,10 +1,11 @@
-﻿using System.Linq;
+using System;
+using System.Linq;
 
 namespace MinimigTests.Integration;
 
 /// <summary>
 /// These are integration tests to a live connection that require an existing active database and cant be entirely mocked.
-/// Note: Some of these unit tests require that we use trusted connections which means that the sql instance cannot be a docker image.
+/// Connections can be overridden using Sql_Connection for isolated integration testing.
 /// </summary>
 [Collection("Migrator")]
 public class MigratorTests
@@ -17,6 +18,7 @@ public class MigratorTests
     {
         //Arrange
         var option = new Options() { Server = server, Database = database, IsPreview = isPreview, MigrationsTable = table };
+        ConfigureConnection(option);
         var connection = new ConnectionContext(option);
 
         //Act
@@ -38,6 +40,7 @@ public class MigratorTests
     {
         //Arrange
         var option = new Options() { Server = server, Database = database, MigrationsTable = table, MigrationsFolder = migrationsFolder };
+        ConfigureConnection(option);
         var connection = new ConnectionContext(option);
         int outstanding = Migrator.GetOutstandingMigrationsCount(option);
 
@@ -68,6 +71,7 @@ public class MigratorTests
             MigrationsTable = table,
             MigrationsFolder = migrationsFolder
         };
+        ConfigureConnection(option);
         var connection = new ConnectionContext(option);
 
         //Act
@@ -88,6 +92,7 @@ public class MigratorTests
     {
         //Arrange
         var option = new Options() { Server = server, Database = database, MigrationsTable = table, MigrationsFolder = migrationsFolder };
+        ConfigureConnection(option);
         var connection = new ConnectionContext(option);
         var result = Migrator.RunOutstandingMigrations(option);
 
@@ -113,6 +118,7 @@ public class MigratorTests
     {
         //Arrange
         var option = new Options() { Server = server, Database = database, MigrationsTable = table, MigrationsFolder = migrationsFolder, UseGlobalTransaction = true };
+        ConfigureConnection(option);
         var connection = new ConnectionContext(option);
         var result = Migrator.RunOutstandingMigrations(option);
 
@@ -138,6 +144,7 @@ public class MigratorTests
     {
         //Arrange
         var option = new Options() { Server = server, Database = database, MigrationsTable = table, MigrationsFolder = migrationsFolder };
+        ConfigureConnection(option);
         var connection = new ConnectionContext(option);
         var result = Migrator.RunOutstandingMigrations(option);
         var result2 = Migrator.RunOutstandingMigrations(option);
@@ -159,5 +166,15 @@ public class MigratorTests
         connection.Open();
         connection.DropMigrationsTable();
         connection.Dispose();
+    }
+
+    private static void ConfigureConnection(Options options)
+    {
+        string connectionString = Environment.GetEnvironmentVariable("Sql_Connection");
+        if (!string.IsNullOrEmpty(connectionString))
+        {
+            options.ConnectionString = connectionString;
+            options.Database = null;
+        }
     }
 }
